@@ -1,0 +1,157 @@
+.search-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  background: rgba(247, 244, 239, 0.97);
+  backdrop-filter: blur(18px);
+  overflow-y: auto;
+  animation: search-in 0.45s var(--ease) both;
+}
+
+@keyframes search-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.search-overlay__inner {
+  width: min(100% - (var(--gutter) * 2), 780px);
+  margin: 0 auto;
+  padding-block: clamp(1.5rem, 4vw, 3rem) 4rem;
+}
+
+.search-overlay__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1.5rem;
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 1.1rem;
+  color: var(--ink-55);
+}
+
+.search-field input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  font-weight: 300;
+  color: var(--espresso);
+  min-width: 0;
+}
+
+.search-field input::placeholder {
+  color: var(--ink-40);
+  font-style: italic;
+}
+
+.search-field input:focus {
+  outline: none;
+}
+
+.search-field:focus-within {
+  border-color: var(--gold);
+}
+
+.search-overlay__body {
+  padding-top: 2rem;
+}
+
+.search-overlay__suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.search-chip {
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-70);
+  transition:
+    border-color 0.35s var(--ease),
+    color 0.35s var(--ease),
+    background-color 0.35s var(--ease);
+}
+
+.search-chip:hover {
+  border-color: var(--gold);
+  color: var(--espresso);
+  background: rgba(197, 160, 89, 0.12);
+}
+
+.search-overlay__empty {
+  color: var(--ink-55);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+}
+
+.search-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.search-result {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  align-items: center;
+  gap: 1.1rem;
+  width: 100%;
+  padding: 0.6rem;
+  border-radius: 14px;
+  text-align: left;
+  transition: background-color 0.35s var(--ease);
+}
+
+.search-result:hover {
+  background: var(--sand-deep);
+}
+
+.search-result img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.search-result__text {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.search-result__name {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.search-result__meta {
+  font-size: 0.625rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-55);
+}
+
+.search-result__price {
+  font-size: 0.85rem;
+  color: var(--gold);
+  font-weight: 500;
+}
