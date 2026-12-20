@@ -1,33 +1,33 @@
 import { useState } from "react";
-import { faqs } from "../data/products.js";
+import { getFaqs } from "../data/products.js";
+import { useLanguage } from "../context/LanguageContext.jsx";
 import Reveal from "./Reveal.jsx";
 import { PlusIcon } from "./Icons.jsx";
 import "./Faq.css";
 
 export default function Faq() {
+  const { lang, t } = useLanguage();
+  const items = getFaqs(lang);
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
     <section id="faq" className="section faq">
       <div className="container faq__inner">
         <Reveal className="faq__intro">
-          <span className="eyebrow">Questions</span>
+          <span className="eyebrow">{t.faq.eyebrow}</span>
           <h2>
-            Before you
+            {t.faq.titleLine1}
             <br />
-            <em>wear it.</em>
+            <em>{t.faq.titleEm}</em>
           </h2>
-          <p>
-            Everything worth knowing about our gold, our shipping and the care
-            of a piece meant to outlast the season.
-          </p>
+          <p>{t.faq.intro}</p>
         </Reveal>
 
         <div className="faq__list">
-          {faqs.map((item, index) => {
+          {items.map((item, index) => {
             const isOpen = openIndex === index;
             return (
-              <div className={`faq-item${isOpen ? " is-open" : ""}`} key={item.question}>
+              <div className={`faq-item${isOpen ? " is-open" : ""}`} key={index}>
                 <h3>
                   <button
                     type="button"

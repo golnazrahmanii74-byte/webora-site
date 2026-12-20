@@ -1,16 +1,21 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import products from "../data/products.js";
+import { getProducts } from "../data/products.js";
 import { useCart } from "../context/CartContext.jsx";
+import { useLanguage } from "../context/LanguageContext.jsx";
+import { formatNumber, formatPrice, interpolate } from "../i18n/format.js";
 import Reveal from "../components/Reveal.jsx";
 import { ProductCard } from "../components/FeaturedProducts.jsx";
 import { CheckIcon, MinusIcon, PlusIcon } from "../components/Icons.jsx";
 import "./ProductPage.css";
 
-const METALS = ["18k Yellow Gold", "18k Rose Gold"];
+const METALS = ["yellow", "rose"];
 
 export default function ProductPage() {
   const { slug } = useParams();
+  const { lang, t } = useLanguage();
+  const p = t.product;
+  const products = getProducts(lang);
   const product = products.find((item) => item.slug === slug);
   const [metal, setMetal] = useState(METALS[0]);
   const [qty, setQty] = useState(1);
@@ -25,10 +30,10 @@ export default function ProductPage() {
     return (
       <main id="main" className="product-page product-page--missing">
         <div className="container">
-          <span className="eyebrow">Not found</span>
-          <h1>This piece has left the atelier.</h1>
+          <span className="eyebrow">{p.notFoundEyebrow}</span>
+          <h1>{p.notFoundTitle}</h1>
           <Link to="/#featured" className="btn btn--dark">
-            Browse the collection
+            {p.notFoundCta}
           </Link>
         </div>
       </main>
@@ -40,10 +45,10 @@ export default function ProductPage() {
   return (
     <main id="main" className="product-page">
       <div className="container">
-        <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link to="/">Home</Link>
+        <nav className="breadcrumbs" aria-label={p.breadcrumbAria}>
+          <Link to="/">{p.home}</Link>
           <span aria-hidden="true">/</span>
-          <Link to="/#collections">Shop</Link>
+          <Link to="/#collections">{p.shop}</Link>
           <span aria-hidden="true">/</span>
           <span aria-current="page">{product.name}</span>
         </nav>
@@ -54,7 +59,7 @@ export default function ProductPage() {
               <img src={product.image} alt={product.name} />
             </figure>
             <p className="pdp__caption">
-              Shot in direct desert light — {product.collection}
+              {interpolate(p.caption, { collection: product.collection })}
             </p>
           </div>
 
@@ -64,16 +69,16 @@ export default function ProductPage() {
 
             <p className="pdp__price">
               {product.compareAt && (
-                <s className="pdp__compare">${product.compareAt}</s>
+                <s className="pdp__compare">{formatPrice(product.compareAt, lang)}</s>
               )}
-              <span className="pdp__now">${product.price}</span>
+              <span className="pdp__now">{formatPrice(product.price, lang)}</span>
               {product.badge && <span className="pdp__badge">{product.badge}</span>}
             </p>
 
             <p className="pdp__desc">{product.description}</p>
 
             <fieldset className="pdp__metals">
-              <legend className="eyebrow">Metal</legend>
+              <legend className="eyebrow">{p.metal}</legend>
               <div className="pdp__metal-options">
                 {METALS.map((option) => (
                   <button
@@ -83,7 +88,7 @@ export default function ProductPage() {
                     aria-pressed={metal === option}
                     onClick={() => setMetal(option)}
                   >
-                    {option}
+                    {p.metals[option]}
                   </button>
                 ))}
               </div>
@@ -93,15 +98,17 @@ export default function ProductPage() {
               <div className="qty qty--lg">
                 <button
                   type="button"
-                  aria-label="Decrease quantity"
+                  aria-label={p.decrease}
                   onClick={() => setQty((value) => Math.max(1, value - 1))}
                 >
                   <MinusIcon />
                 </button>
-                <span aria-label={`Quantity ${qty}`}>{qty}</span>
+                <span aria-label={interpolate(p.quantity, { qty: formatNumber(qty, lang) })}>
+                  {formatNumber(qty, lang)}
+                </span>
                 <button
                   type="button"
-                  aria-label="Increase quantity"
+                  aria-label={p.increase}
                   onClick={() => setQty((value) => value + 1)}
                 >
                   <PlusIcon />
@@ -112,16 +119,16 @@ export default function ProductPage() {
                 className="btn btn--dark pdp__add"
                 onClick={() => addItem(product, { metal, qty })}
               >
-                Add to bag — ${product.price * qty}
+                {interpolate(p.add, { price: formatPrice(product.price * qty, lang) })}
               </button>
             </div>
 
             <ul className="pdp__assurances">
               <li>
-                <CheckIcon size={13} /> Complimentary worldwide shipping over $150
+                <CheckIcon size={13} /> {p.assuranceShipping}
               </li>
               <li>
-                <CheckIcon size={13} /> 30-day returns, no questions asked
+                <CheckIcon size={13} /> {p.assuranceReturns}
               </li>
               <li>
                 <CheckIcon size={13} /> {product.metal} · {product.weight}
@@ -129,20 +136,12 @@ export default function ProductPage() {
             </ul>
 
             <details className="pdp__detail">
-              <summary>Craftsmanship</summary>
-              <p>
-                Forged by hand in our Arizona atelier from solid 18k gold. Each
-                piece is finished, inspected and signed by the goldsmith before
-                it leaves the bench.
-              </p>
+              <summary>{p.craftTitle}</summary>
+              <p>{p.craftBody}</p>
             </details>
             <details className="pdp__detail">
-              <summary>Shipping &amp; returns</summary>
-              <p>
-                Insured, tracked delivery within 2–4 business days domestically
-                and 5–9 days internationally. Returns accepted within 30 days on
-                unworn pieces.
-              </p>
+              <summary>{p.shippingTitle}</summary>
+              <p>{p.shippingBody}</p>
             </details>
           </div>
         </div>
@@ -151,8 +150,8 @@ export default function ProductPage() {
       <section className="section pdp__related" aria-labelledby="related-title">
         <div className="container">
           <Reveal className="section-head">
-            <span className="eyebrow">Continue the collection</span>
-            <h2 id="related-title">You may also like</h2>
+            <span className="eyebrow">{p.relatedEyebrow}</span>
+            <h2 id="related-title">{p.relatedTitle}</h2>
           </Reveal>
           <div className="product-grid product-grid--related">
             {related.map((item) => (

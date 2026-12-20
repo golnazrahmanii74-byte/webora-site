@@ -1,48 +1,38 @@
 import Reveal from "./Reveal.jsx";
 import { ArrowRightIcon } from "./Icons.jsx";
+import { useLanguage } from "../context/LanguageContext.jsx";
 import "./About.css";
 
-const FACTS = [
-  { term: "18k", detail: "Solid gold — never plated or filled" },
-  { term: "42", detail: "Hands at the bench, one piece at a time" },
-  { term: "∞", detail: "Complimentary care for the life of the piece" },
-];
-
 export default function About() {
+  const { t } = useLanguage();
+  const a = t.about;
+
   return (
     <section id="about" className="section about">
       <div className="container about__inner">
         <Reveal className="about__media">
           <img
             src="/images/editorial-atelier.jpg"
-            alt="A goldsmith shaping a fine gold ring at a sunlit workbench"
+            alt={a.imageAlt}
             loading="lazy"
           />
           <span className="about__stamp" aria-hidden="true">
-            Est. 2014
+            {a.stamp}
           </span>
         </Reveal>
 
         <Reveal className="about__body" delay={140}>
-          <span className="eyebrow">The Atelier</span>
+          <span className="eyebrow">{a.eyebrow}</span>
           <h2>
-            Unearthed,
+            {a.titleLine1}
             <br />
-            <em>not manufactured.</em>
+            <em>{a.titleEm}</em>
           </h2>
-          <p>
-            Every Desert Sands piece begins with a walk across the dunes — a
-            study of how light falls, how sand settles, how a curve holds the
-            eye. What follows is slow: hand-forged links, hand-set stones, a
-            finish polished until it feels like water.
-          </p>
-          <p>
-            We work in solid 18k gold only. No plating, no shortcuts — just
-            metal with weight, made to be worn every day and passed on.
-          </p>
+          <p>{a.p1}</p>
+          <p>{a.p2}</p>
 
           <dl className="about__facts">
-            {FACTS.map((fact) => (
+            {a.facts.map((fact) => (
               <div key={fact.term}>
                 <dt>{fact.term}</dt>
                 <dd>{fact.detail}</dd>
@@ -51,7 +41,7 @@ export default function About() {
           </dl>
 
           <a className="text-link" href="#journal">
-            Read our story <ArrowRightIcon size={14} />
+            {a.link} <ArrowRightIcon size={14} />
           </a>
         </Reveal>
       </div>

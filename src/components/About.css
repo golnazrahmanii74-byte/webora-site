@@ -30,7 +30,7 @@
 
 .about__stamp {
   position: absolute;
-  right: 1.4rem;
+  inset-inline-end: 1.4rem;
   bottom: 1.4rem;
   display: grid;
   place-items: center;

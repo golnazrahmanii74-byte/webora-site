@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import Reveal from "./Reveal.jsx";
 import { CheckIcon, SparkleIcon } from "./Icons.jsx";
+import { useLanguage } from "../context/LanguageContext.jsx";
+import { formatCount, interpolate } from "../i18n/format.js";
 import "./FlashSale.css";
 
 const CODE = "SAVE20";
@@ -23,9 +25,8 @@ function getRemaining(target) {
   };
 }
 
-const pad = (value) => String(value).padStart(2, "0");
-
 export default function FlashSale() {
+  const { lang, t } = useLanguage();
   const [target] = useState(getOfferEnd);
   const [remaining, setRemaining] = useState(() => getRemaining(target));
   const [copied, setCopied] = useState(false);
@@ -46,43 +47,43 @@ export default function FlashSale() {
   };
 
   const units = [
-    { label: "Days", value: remaining.days },
-    { label: "Hours", value: remaining.hours },
-    { label: "Minutes", value: remaining.minutes },
-    { label: "Seconds", value: remaining.seconds },
+    { label: t.flashSale.days, value: remaining.days },
+    { label: t.flashSale.hours, value: remaining.hours },
+    { label: t.flashSale.minutes, value: remaining.minutes },
+    { label: t.flashSale.seconds, value: remaining.seconds },
   ];
 
   return (
     <section className="flash-sale" aria-labelledby="flash-title">
       <div className="container flash-sale__inner">
         <Reveal className="flash-sale__intro">
-          <span className="eyebrow">Flash Sale</span>
-          <h2 id="flash-title">The Last Chance!</h2>
-          <p>Final pieces of the season, at final prices.</p>
+          <span className="eyebrow">{t.flashSale.eyebrow}</span>
+          <h2 id="flash-title">{t.flashSale.title}</h2>
+          <p>{t.flashSale.text}</p>
         </Reveal>
 
-        <div className="countdown" role="timer" aria-label="Time remaining in the flash sale">
+        <div className="countdown" role="timer" aria-label={t.flashSale.timerAria}>
           {units.map((unit) => (
             <div className="countdown__unit" key={unit.label}>
-              <span className="countdown__value">{pad(unit.value)}</span>
+              <span className="countdown__value">{formatCount(unit.value, lang)}</span>
               <span className="countdown__label">{unit.label}</span>
             </div>
           ))}
         </div>
 
         <div className="flash-sale__code">
-          <span className="flash-sale__code-label">Use code:</span>
+          <span className="flash-sale__code-label">{t.flashSale.useCode}</span>
           <button
             type="button"
             className="code-box"
             onClick={copyCode}
-            aria-label={`Copy discount code ${CODE}`}
+            aria-label={interpolate(t.flashSale.copyAria, { code: CODE })}
           >
             <span className="code-box__value">{CODE}</span>
             {copied ? <CheckIcon size={15} /> : <SparkleIcon size={15} />}
           </button>
           <span className="flash-sale__copied" aria-live="polite">
-            {copied ? "Copied to clipboard" : ""}
+            {copied ? t.flashSale.copied : ""}
           </span>
         </div>
       </div>

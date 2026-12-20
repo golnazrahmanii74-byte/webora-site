@@ -5,6 +5,7 @@ import Footer from "./components/Footer.jsx";
 import CartDrawer from "./components/CartDrawer.jsx";
 import Home from "./pages/Home.jsx";
 import ProductPage from "./pages/ProductPage.jsx";
+import { useLanguage } from "./context/LanguageContext.jsx";
 
 function ScrollManager() {
   const location = useLocation();
@@ -27,13 +28,15 @@ function ScrollManager() {
 }
 
 function NotFound() {
+  const { t } = useLanguage();
+
   return (
     <main id="main" className="product-page product-page--missing">
       <div className="container">
-        <span className="eyebrow">404</span>
-        <h1>This page drifted into the dunes.</h1>
+        <span className="eyebrow">{t.notFound.eyebrow}</span>
+        <h1>{t.notFound.title}</h1>
         <Link to="/" className="btn btn--dark">
-          Return home
+          {t.notFound.cta}
         </Link>
       </div>
     </main>
@@ -42,11 +45,12 @@ function NotFound() {
 
 export default function App() {
   const { pathname } = useLocation();
+  const { t } = useLanguage();
 
   return (
     <>
       <a className="sr-skip" href="#main">
-        Skip to content
+        {t.skip}
       </a>
       <ScrollManager />
       <Header overlay={pathname === "/"} />

@@ -1,20 +1,24 @@
-import { collections } from "../data/products.js";
+import { getCollections } from "../data/products.js";
+import { useLanguage } from "../context/LanguageContext.jsx";
 import Reveal from "./Reveal.jsx";
 import "./Collections.css";
 
 export default function Collections({ onSelect }) {
+  const { lang, t } = useLanguage();
+  const items = getCollections(lang);
+
   return (
     <section id="collections" className="section collections">
       <div className="container">
         <Reveal className="section-head">
-          <span className="eyebrow">Elevate Your Style</span>
-          <h2>The Sands Collections</h2>
+          <span className="eyebrow">{t.collections.eyebrow}</span>
+          <h2>{t.collections.title}</h2>
         </Reveal>
 
         <div className="collections__grid">
-          {collections.map((collection, index) => (
+          {items.map((collection, index) => (
             <Reveal
-              key={collection.title}
+              key={collection.filter}
               delay={index * 110}
               className={`collection-card collection-card--${index}`}
             >

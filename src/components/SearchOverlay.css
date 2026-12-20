@@ -117,7 +117,7 @@
   width: 100%;
   padding: 0.6rem;
   border-radius: 14px;
-  text-align: left;
+  text-align: start;
   transition: background-color 0.35s var(--ease);
 }
 

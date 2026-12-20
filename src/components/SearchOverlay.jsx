@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import products from "../data/products.js";
+import { getProducts } from "../data/products.js";
+import { useLanguage } from "../context/LanguageContext.jsx";
+import { formatPrice, interpolate } from "../i18n/format.js";
 import { CloseIcon, SearchIcon } from "./Icons.jsx";
 import "./SearchOverlay.css";
 
-const SUGGESTIONS = ["Chains", "Hoops", "Signet", "Gold"];
-
 export default function SearchOverlay({ open, onClose }) {
+  const { lang, t } = useLanguage();
+  const s = t.search;
   const [query, setQuery] = useState("");
   const inputRef = useRef(null);
   const navigate = useNavigate();
@@ -27,6 +29,7 @@ export default function SearchOverlay({ open, onClose }) {
 
   if (!open) return null;
 
+  const products = getProducts(lang);
   const term = query.trim().toLowerCase();
   const results = term
     ? products.filter((product) =>
@@ -42,11 +45,11 @@ export default function SearchOverlay({ open, onClose }) {
   };
 
   return (
-    <div className="search-overlay" role="dialog" aria-modal="true" aria-label="Search the collection">
+    <div className="search-overlay" role="dialog" aria-modal="true" aria-label={s.aria}>
       <div className="search-overlay__inner">
         <div className="search-overlay__top">
-          <span className="eyebrow">Search the collection</span>
-          <button type="button" className="icon-btn" aria-label="Close search" onClick={onClose}>
+          <span className="eyebrow">{s.eyebrow}</span>
+          <button type="button" className="icon-btn" aria-label={s.close} onClick={onClose}>
             <CloseIcon />
           </button>
         </div>
@@ -65,16 +68,16 @@ export default function SearchOverlay({ open, onClose }) {
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Pieces, collections, metals…"
-            aria-label="Search pieces"
+            placeholder={s.placeholder}
+            aria-label={s.inputAria}
           />
         </form>
 
         <div className="search-overlay__body" aria-live="polite">
           {!term && (
             <div className="search-overlay__suggestions">
-              <span className="eyebrow">Popular</span>
-              {SUGGESTIONS.map((word) => (
+              <span className="eyebrow">{s.popular}</span>
+              {s.suggestions.map((word) => (
                 <button
                   key={word}
                   type="button"
@@ -89,7 +92,7 @@ export default function SearchOverlay({ open, onClose }) {
 
           {term && results.length === 0 && (
             <p className="search-overlay__empty">
-              Nothing found for “{query}”. Try “gold”, “hoops” or “Sands”.
+              {interpolate(s.empty, { query })}
             </p>
           )}
 
@@ -107,7 +110,9 @@ export default function SearchOverlay({ open, onClose }) {
                       <span className="search-result__name">{product.name}</span>
                       <span className="search-result__meta">{product.collection}</span>
                     </span>
-                    <span className="search-result__price">${product.price}</span>
+                    <span className="search-result__price">
+                      {formatPrice(product.price, lang)}
+                    </span>
                   </button>
                 </li>
               ))}

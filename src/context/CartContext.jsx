@@ -25,8 +25,8 @@ export function CartProvider({ children }) {
   }, [items]);
 
   const addItem = (product, { metal, qty = 1 } = {}) => {
-    const variant = metal || product.metal;
-    const key = `${product.id}--${variant}`;
+    const metalId = metal || "default";
+    const key = `${product.id}--${metalId}`;
     setItems((prev) => {
       const existing = prev.find((item) => item.key === key);
       if (existing) {
@@ -43,7 +43,7 @@ export function CartProvider({ children }) {
           name: product.name,
           price: product.price,
           image: product.image,
-          metal: variant,
+          metalId,
           qty,
         },
       ];

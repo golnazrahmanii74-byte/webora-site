@@ -90,7 +90,7 @@
 .product-card__badge {
   position: absolute;
   top: 0.9rem;
-  left: 0.9rem;
+  inset-inline-start: 0.9rem;
   padding: 0.42rem 0.7rem;
   border-radius: 6px;
   background: rgba(43, 38, 33, 0.9);
@@ -109,8 +109,7 @@
 
 .product-card__add {
   position: absolute;
-  left: 0.9rem;
-  right: 0.9rem;
+  inset-inline: 0.9rem;
   bottom: 0.9rem;
   display: inline-flex;
   align-items: center;
@@ -269,7 +268,7 @@
 
   .product-card__badge {
     top: 0.6rem;
-    left: 0.6rem;
+    inset-inline-start: 0.6rem;
     font-size: 0.5rem;
   }
 }

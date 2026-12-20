@@ -1,24 +1,29 @@
 import { Link } from "react-router-dom";
-import products, { filters } from "../data/products.js";
+import { getFilters, getProducts } from "../data/products.js";
 import { useCart } from "../context/CartContext.jsx";
+import { useLanguage } from "../context/LanguageContext.jsx";
+import { formatPrice, interpolate } from "../i18n/format.js";
 import Reveal from "./Reveal.jsx";
 import { BagIcon } from "./Icons.jsx";
 import "./Products.css";
 
 export function ProductCard({ product }) {
   const { addItem } = useCart();
+  const { lang, t } = useLanguage();
   const hasDiscount = Boolean(product.compareAt);
+  const viewLabel = interpolate(t.featured.viewAria, { name: product.name });
+  const addLabel = interpolate(t.featured.addAria, { name: product.name });
 
   return (
     <article className="product-card">
       <div className="product-card__media">
-        <Link to={`/shop/${product.slug}`} aria-label={`View ${product.name}`}>
+        <Link to={`/shop/${product.slug}`} aria-label={viewLabel}>
           <img src={product.image} alt={product.name} loading="lazy" />
         </Link>
         {product.badge && (
           <span
             className={`product-card__badge${
-              product.badge === "New In" ? " product-card__badge--new" : ""
+              product.badgeNew ? " product-card__badge--new" : ""
             }`}
           >
             {product.badge}
@@ -27,11 +32,11 @@ export function ProductCard({ product }) {
         <button
           type="button"
           className="product-card__add"
-          aria-label={`Add ${product.name} to bag`}
+          aria-label={addLabel}
           onClick={() => addItem(product)}
         >
           <BagIcon size={15} />
-          <span>Add to bag</span>
+          <span>{t.featured.addToBag}</span>
         </button>
       </div>
 
@@ -42,17 +47,19 @@ export function ProductCard({ product }) {
           </h3>
           <p className="product-card__price">
             {hasDiscount && (
-              <s className="product-card__compare">${product.compareAt}</s>
+              <s className="product-card__compare">
+                {formatPrice(product.compareAt, lang)}
+              </s>
             )}
             <span className={hasDiscount ? "product-card__now" : ""}>
-              ${product.price}
+              {formatPrice(product.price, lang)}
             </span>
           </p>
         </div>
         <button
           type="button"
           className="product-card__icon"
-          aria-label={`Add ${product.name} to bag`}
+          aria-label={addLabel}
           onClick={() => addItem(product)}
         >
           <BagIcon size={16} />
@@ -63,18 +70,21 @@ export function ProductCard({ product }) {
 }
 
 export default function FeaturedProducts({ activeFilter, setActiveFilter }) {
+  const { lang, t } = useLanguage();
+  const products = getProducts(lang);
+  const filters = getFilters(lang);
   const visible = products.filter((product) => product.tags.includes(activeFilter));
 
   return (
     <section id="featured" className="section featured">
       <div className="container">
         <Reveal className="section-head">
-          <span className="eyebrow">Crafted for Forever</span>
-          <h2>See What&rsquo;s New Today</h2>
+          <span className="eyebrow">{t.featured.eyebrow}</span>
+          <h2>{t.featured.title}</h2>
         </Reveal>
 
         <Reveal className="filter-tabs">
-          <div className="filter-tabs__list" role="group" aria-label="Filter products">
+          <div className="filter-tabs__list" role="group" aria-label={t.featured.filterAria}>
             {filters.map((filter) => (
               <button
                 key={filter.id}
@@ -96,7 +106,7 @@ export default function FeaturedProducts({ activeFilter, setActiveFilter }) {
         </div>
 
         <div className="featured__footer">
-          <span className="eyebrow">Solid 18k gold · Hand finished · Complimentary shipping</span>
+          <span className="eyebrow">{t.featured.footer}</span>
         </div>
       </div>
     </section>

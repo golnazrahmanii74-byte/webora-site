@@ -21,7 +21,7 @@
 
 .brand--footer {
   justify-items: start;
-  text-align: left;
+  text-align: start;
 }
 
 .brand--footer .brand__main {

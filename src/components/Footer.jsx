@@ -1,9 +1,14 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRightIcon, InstagramIcon, PinterestIcon, SparkleIcon } from "./Icons.jsx";
+import { useLanguage } from "../context/LanguageContext.jsx";
 import "./Footer.css";
 
+const EXPLORE_LINKS = ["/#collections", "/#featured", "/#about", "/#journal"];
+
 export default function Footer() {
+  const { t } = useLanguage();
+  const f = t.footer;
   const [subscribed, setSubscribed] = useState(false);
 
   return (
@@ -11,25 +16,23 @@ export default function Footer() {
       <div className="container footer__top">
         <div className="footer__brand">
           <span className="brand brand--footer">
-            <span className="brand__main">The Desert Sands</span>
-            <span className="brand__sub">Goldsmith</span>
+            <span className="brand__main">{t.brand.main}</span>
+            <span className="brand__sub">{t.brand.sub}</span>
           </span>
-          <p className="footer__tagline">
-            Fine gold jewellery, shaped by sun, wind and time.
-          </p>
+          <p className="footer__tagline">{f.tagline}</p>
           <div className="footer__socials">
-            <a href="#gallery" aria-label="View our gallery on the site">
+            <a href="#gallery" aria-label={f.galleryAria}>
               <InstagramIcon />
             </a>
-            <a href="#gallery" aria-label="View our pinned collections">
+            <a href="#gallery" aria-label={f.collectionsAria}>
               <PinterestIcon />
             </a>
           </div>
         </div>
 
         <div className="footer__newsletter">
-          <span className="eyebrow">The List</span>
-          <h2>Private access, quietly delivered.</h2>
+          <span className="eyebrow">{f.newsletterEyebrow}</span>
+          <h2>{f.newsletterTitle}</h2>
           <form
             className="newsletter"
             onSubmit={(event) => {
@@ -39,74 +42,76 @@ export default function Footer() {
             }}
           >
             <label className="visually-hidden" htmlFor="newsletter-email">
-              Email address
+              {f.emailLabel}
             </label>
             <input
               id="newsletter-email"
               type="email"
               name="email"
               required
-              placeholder="Email address"
+              placeholder={f.emailPlaceholder}
               autoComplete="email"
             />
-            <button type="submit" className="newsletter__submit" aria-label="Subscribe to the list">
+            <button type="submit" className="newsletter__submit" aria-label={f.subscribeAria}>
               <ArrowRightIcon size={16} />
             </button>
           </form>
           <p className="footer__newsletter-note" aria-live="polite">
-            {subscribed
-              ? "Thank you — you are on the list."
-              : "New pieces, atelier notes and private sales. No noise."}
+            {subscribed ? f.subscribed : f.newsletterNote}
           </p>
         </div>
       </div>
 
       <div className="container footer__grid">
         <div className="footer__col">
-          <span className="footer__heading">Explore</span>
+          <span className="footer__heading">{f.explore}</span>
           <ul>
-            <li><Link to="/#collections">Shop by collection</Link></li>
-            <li><Link to="/#featured">New arrivals</Link></li>
-            <li><Link to="/#about">The atelier</Link></li>
-            <li><Link to="/#journal">The journal</Link></li>
+            {EXPLORE_LINKS.map((to, index) => (
+              <li key={to}>
+                <Link to={to}>{f.exploreLinks[index]}</Link>
+              </li>
+            ))}
           </ul>
         </div>
 
         <div className="footer__col">
-          <span className="footer__heading">Care</span>
+          <span className="footer__heading">{f.care}</span>
           <ul>
-            <li><Link to="/#faq">Shipping &amp; delivery</Link></li>
-            <li><Link to="/#faq">Returns &amp; exchanges</Link></li>
-            <li><Link to="/#faq">Repairs &amp; resizing</Link></li>
-            <li><Link to="/#faq">Jewellery care</Link></li>
+            {f.careLinks.map((label) => (
+              <li key={label}>
+                <Link to="/#faq">{label}</Link>
+              </li>
+            ))}
           </ul>
         </div>
 
         <div className="footer__col footer__col--contact">
-          <span className="footer__heading">The Atelier</span>
+          <span className="footer__heading">{f.atelier}</span>
           <p>
-            By appointment only
+            {f.appointment}
             <br />
-            Scottsdale, Arizona
+            {f.location}
           </p>
-          <a href="mailto:atelier@desertsands.gold" className="footer__email">
-            atelier@desertsands.gold
+          <a href={`mailto:${f.email}`} className="footer__email">
+            {f.email}
           </a>
-          <p className="footer__hours">Mon–Fri, 10am–5pm MST</p>
+          <p className="footer__hours">{f.hours}</p>
         </div>
 
         <div className="footer__col footer__col--mark">
           <SparkleIcon size={26} />
-          <p>Solid 18k gold. Hand-finished. Made to be kept.</p>
+          <p>{f.mark}</p>
         </div>
       </div>
 
       <div className="container footer__bottom">
-        <span>© 2026 The Desert Sands Goldsmith</span>
+        <span>{f.copyright}</span>
         <span className="footer__legal">
-          <a href="#faq">Privacy</a>
-          <a href="#faq">Terms</a>
-          <a href="#faq">Accessibility</a>
+          {f.legal.map((label) => (
+            <a key={label} href="#faq">
+              {label}
+            </a>
+          ))}
         </span>
       </div>
     </footer>

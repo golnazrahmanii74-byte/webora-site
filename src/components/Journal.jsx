@@ -1,25 +1,28 @@
 import { useState } from "react";
-import { journal } from "../data/products.js";
+import { getJournal } from "../data/products.js";
+import { useLanguage } from "../context/LanguageContext.jsx";
 import Reveal from "./Reveal.jsx";
 import { ArrowRightIcon } from "./Icons.jsx";
 import "./Journal.css";
 
 export default function Journal() {
+  const { lang, t } = useLanguage();
+  const posts = getJournal(lang);
   const [openIndex, setOpenIndex] = useState(null);
 
   return (
     <section id="journal" className="section journal">
       <div className="container">
         <Reveal className="section-head">
-          <span className="eyebrow">The Journal</span>
-          <h2>Notes from the Sand</h2>
+          <span className="eyebrow">{t.journal.eyebrow}</span>
+          <h2>{t.journal.title}</h2>
         </Reveal>
 
         <div className="journal__grid">
-          {journal.map((post, index) => {
+          {posts.map((post, index) => {
             const isOpen = openIndex === index;
             return (
-              <Reveal key={post.title} className="journal-card" delay={index * 100}>
+              <Reveal key={post.image} className="journal-card" delay={index * 100}>
                 <article>
                   <div className="journal-card__media">
                     <img src={post.image} alt="" loading="lazy" />
@@ -44,7 +47,7 @@ export default function Journal() {
                     aria-controls={`journal-body-${index}`}
                     onClick={() => setOpenIndex(isOpen ? null : index)}
                   >
-                    {isOpen ? "Close story" : "Read the story"}
+                    {isOpen ? t.journal.close : t.journal.read}
                     <ArrowRightIcon size={14} />
                   </button>
                 </article>

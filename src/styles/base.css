@@ -17,8 +17,8 @@
   --ink-55: rgba(43, 38, 33, 0.55);
   --ink-40: rgba(43, 38, 33, 0.4);
 
-  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
-  --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: "Cormorant Garamond", "Playfair Display", "Noto Naskh Arabic", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", "Vazirmatn", "Helvetica Neue", Helvetica, Arial, sans-serif;
 
   --ease: cubic-bezier(0.19, 1, 0.22, 1);
   --shadow-soft: 0 34px 60px -34px rgba(43, 38, 33, 0.38);
@@ -27,6 +27,111 @@
   --header-h: 92px;
   --gutter: clamp(1.25rem, 4vw, 4rem);
   --section-y: clamp(4.5rem, 9vw, 8.75rem);
+}
+
+/* Persian (RTL) foundations ------------------------------------------------- */
+
+html[lang="fa"] {
+  --font-serif: "Noto Naskh Arabic", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Vazirmatn", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+html[lang="fa"] * {
+  letter-spacing: normal !important;
+}
+
+html[lang="fa"] body {
+  line-height: 1.8;
+}
+
+html[lang="fa"] h1,
+html[lang="fa"] h2,
+html[lang="fa"] h3,
+html[lang="fa"] h4 {
+  line-height: 1.35;
+}
+
+html[lang="fa"] .hero__title {
+  line-height: 1.25;
+}
+
+html[lang="fa"] .brand__main {
+  line-height: 1.35;
+}
+
+html[lang="fa"] .brand__sub {
+  line-height: 1.45;
+}
+
+html[lang="fa"] em,
+html[lang="fa"] .about__body h2 em,
+html[lang="fa"] .faq__intro h2 em,
+html[lang="fa"] .hero__lede,
+html[lang="fa"] .flash-sale__intro p,
+html[lang="fa"] .pdp__caption,
+html[lang="fa"] .footer__tagline,
+html[lang="fa"] .footer__col--mark p,
+html[lang="fa"] .search-overlay__empty,
+html[lang="fa"] .search-field input::placeholder {
+  font-style: normal;
+}
+
+html[lang="fa"] .eyebrow,
+html[lang="fa"] .hero__eyebrow {
+  font-size: 0.72rem;
+}
+
+html[lang="fa"] .btn {
+  font-size: 0.75rem;
+}
+
+html[lang="fa"] .site-nav__link {
+  font-size: 0.68rem;
+}
+
+html[lang="fa"] .ticker__item {
+  font-size: 0.68rem;
+}
+
+html[lang="fa"] .ship-item {
+  font-size: 0.72rem;
+}
+
+html[lang="fa"] .countdown__label {
+  font-size: 0.62rem;
+}
+
+html[lang="fa"] .filter-tab {
+  font-size: 0.72rem;
+}
+
+html[lang="fa"] .product-card h3 {
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+html[lang="fa"] .faq-item__question {
+  line-height: 1.7;
+}
+
+html[dir="rtl"] .icon-arrow {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .marquee__track {
+  direction: ltr;
+}
+
+html[dir="rtl"] .ticker__item,
+html[dir="rtl"] .ship-item {
+  direction: rtl;
+}
+
+@media (max-width: 640px) {
+  html[lang="fa"] .filter-tab {
+    font-size: 0.64rem;
+    padding-inline: 0.55rem;
+  }
 }
 
 *,

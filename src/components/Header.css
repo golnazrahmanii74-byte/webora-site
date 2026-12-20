@@ -166,6 +166,10 @@
   transform: scaleX(1);
 }
 
+html[dir="rtl"] .site-nav__link::after {
+  transform-origin: right;
+}
+
 /* Brand -------------------------------------------------------------------- */
 
 .brand {
@@ -276,6 +280,12 @@
   justify-content: space-between;
 }
 
+.mobile-menu__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
 .brand--menu {
   justify-items: start;
   text-align: left;
@@ -301,7 +311,7 @@
 
 .mobile-menu__list a:hover {
   color: var(--gold);
-  padding-left: 0.5rem;
+  padding-inline-start: 0.5rem;
 }
 
 .mobile-menu__note {
@@ -313,6 +323,12 @@
 }
 
 /* Breakpoints -------------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  .site-header__actions .lang-toggle {
+    display: none;
+  }
+}
 
 @media (max-width: 1120px) {
   .site-nav__list {

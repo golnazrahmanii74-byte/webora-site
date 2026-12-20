@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "../context/LanguageContext.jsx";
 import "./Hero.css";
 
 const VIDEO_SRC = "/videos/hero.mp4";
@@ -14,6 +15,7 @@ function prefersLighterExperience() {
 }
 
 export default function Hero() {
+  const { t } = useLanguage();
   const videoRef = useRef(null);
   const [showVideo, setShowVideo] = useState(() => !prefersLighterExperience());
   const [videoFailed, setVideoFailed] = useState(false);
@@ -43,11 +45,11 @@ export default function Hero() {
   const renderVideo = showVideo && !videoFailed;
 
   return (
-    <section className="hero" aria-label="Timeless beauty — the Desert Sands collection">
+    <section className="hero" aria-label={t.hero.aria}>
       <img
         className="hero__fallback"
         src={FALLBACK_SRC}
-        alt="A fine gold rope chain resting on rippled desert sand in high noon light"
+        alt={t.hero.fallbackAlt}
         decoding="async"
       />
       {renderVideo && (
@@ -69,14 +71,11 @@ export default function Hero() {
       )}
       <div className="hero__veil" aria-hidden="true" />
       <div className="hero__content">
-        <p className="hero__eyebrow">NEW COLLECTION — DESERT SANDS</p>
-        <h1 className="hero__title">TIMELESS BEAUTY</h1>
-        <p className="hero__lede">
-          Fine gold chains, inspired by the enduring nature of the desert,
-          make a unique statement.
-        </p>
+        <p className="hero__eyebrow">{t.hero.eyebrow}</p>
+        <h1 className="hero__title">{t.hero.title}</h1>
+        <p className="hero__lede">{t.hero.lede}</p>
         <a className="btn btn--ghost hero__cta" href="#collections">
-          SHOP NOW
+          {t.hero.cta}
         </a>
       </div>
     </section>

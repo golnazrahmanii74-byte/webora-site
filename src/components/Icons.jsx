@@ -44,7 +44,7 @@ export function CloseIcon({ size = 20 }) {
 
 export function ArrowRightIcon({ size = 16 }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <svg className="icon-arrow" width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M4 12h15m0 0-5.5-5.5M19 12l-5.5 5.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
