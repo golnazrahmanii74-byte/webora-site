@@ -37,20 +37,6 @@
   }
 }
 
-html[dir="rtl"] .cart-drawer {
-  box-shadow: 40px 0 80px -40px rgba(43, 38, 33, 0.5);
-  animation-name: cart-slide-rtl;
-}
-
-@keyframes cart-slide-rtl {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: none;
-  }
-}
-
 .cart-drawer__head {
   display: flex;
   align-items: center;

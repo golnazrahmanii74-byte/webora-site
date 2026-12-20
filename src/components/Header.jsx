@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import AnnouncementTicker from "./AnnouncementTicker.jsx";
 import SearchOverlay from "./SearchOverlay.jsx";
-import LangToggle from "./LangToggle.jsx";
 import { useCart } from "../context/CartContext.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { formatNumber, interpolate } from "../i18n/format.js";
@@ -84,7 +83,6 @@ export default function Header({ overlay = false }) {
           </Link>
 
           <div className="site-header__actions">
-            <LangToggle />
             <button
               type="button"
               className="icon-btn"
@@ -116,7 +114,6 @@ export default function Header({ overlay = false }) {
               <span className="brand__sub">{t.brand.sub}</span>
             </span>
             <div className="mobile-menu__actions">
-              <LangToggle />
               <button
                 type="button"
                 className="icon-btn"

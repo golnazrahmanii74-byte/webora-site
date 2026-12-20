@@ -1,45 +1,26 @@
-import { createContext, useContext, useLayoutEffect, useMemo, useState } from "react";
+import { createContext, useContext, useLayoutEffect, useMemo } from "react";
 import { copy } from "../i18n/translations.js";
 
 const LanguageContext = createContext(null);
-const STORAGE_KEY = "desert-sands-language";
-
-function readStoredLang() {
-  try {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    return stored === "fa" || stored === "en" ? stored : "fa";
-  } catch {
-    return "fa";
-  }
-}
+const LANG = "en";
 
 export function LanguageProvider({ children }) {
-  const [lang, setLang] = useState(readStoredLang);
-
   useLayoutEffect(() => {
     const root = document.documentElement;
-    const dir = lang === "fa" ? "rtl" : "ltr";
-    root.lang = lang;
-    root.dir = dir;
-    document.title = copy[lang].meta.title;
+    root.lang = LANG;
+    root.dir = "ltr";
+    document.title = copy.en.meta.title;
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", copy[lang].meta.description);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, lang);
-    } catch {
-      /* storage unavailable — the language still switches for this session */
-    }
-  }, [lang]);
+    if (meta) meta.setAttribute("content", copy.en.meta.description);
+  }, []);
 
   const value = useMemo(
     () => ({
-      lang,
-      dir: lang === "fa" ? "rtl" : "ltr",
-      t: copy[lang],
-      setLang,
-      toggleLang: () => setLang((current) => (current === "en" ? "fa" : "en")),
+      lang: LANG,
+      dir: "ltr",
+      t: copy.en,
     }),
-    [lang]
+    []
   );
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;

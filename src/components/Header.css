@@ -166,10 +166,6 @@
   transform: scaleX(1);
 }
 
-html[dir="rtl"] .site-nav__link::after {
-  transform-origin: right;
-}
-
 /* Brand -------------------------------------------------------------------- */
 
 .brand {
@@ -323,12 +319,6 @@ html[dir="rtl"] .site-nav__link::after {
 }
 
 /* Breakpoints -------------------------------------------------------------- */
-
-@media (max-width: 640px) {
-  .site-header__actions .lang-toggle {
-    display: none;
-  }
-}
 
 @media (max-width: 1120px) {
   .site-nav__list {
